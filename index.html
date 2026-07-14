@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Diário de Bordo</title>
+
+  <meta name="description" content="Registre suas atividades diárias de forma simples e offline." />
+  <meta name="theme-color" content="#2563eb" />
+
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="app-header">
+    <h1>📖 Diário de Bordo</h1>
+    <p class="subtitle">Registre suas atividades do dia a dia</p>
+    <button id="install-btn" class="install-btn" hidden>Instalar aplicativo</button>
+  </header>
+
+  <main class="container">
+    <section class="form-card">
+      <h2>Nova entrada</h2>
+      <form id="entry-form">
+        <div class="field">
+          <label for="title">Título</label>
+          <input type="text" id="title" name="title" placeholder="Ex: Reunião com a equipe" required />
+        </div>
+
+        <div class="field">
+          <label for="description">Descrição</label>
+          <textarea id="description" name="description" rows="3" placeholder="Detalhes da atividade..." required></textarea>
+        </div>
+
+        <div class="field">
+          <label for="date">Data</label>
+          <input type="date" id="date" name="date" required />
+        </div>
+
+        <button type="submit" class="btn-primary">Adicionar entrada</button>
+      </form>
+    </section>
+
+    <section class="list-card">
+      <div class="list-header">
+        <h2>Entradas registradas</h2>
+        <span id="entry-count" class="badge">0</span>
+      </div>
+
+      <div id="empty-state" class="empty-state">
+        <p>Nenhuma entrada registrada ainda.</p>
+        <p class="empty-hint">Adicione sua primeira atividade ao lado.</p>
+      </div>
+
+      <ul id="entries-list" class="entries-list"></ul>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p id="status-badge">🟢 Online</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
